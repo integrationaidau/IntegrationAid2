@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IntegrationAid – Precision Tutoring for Neurodivergent Minds</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#1a2744;
+      --navy-dark:#131e38;
+      --navy-mid:#1e2f50;
+      --navy-light:#243460;
+      --teal:#4ecdc4;
+      --teal-dim:#3ab5ac;
+      --white:#ffffff;
+      --offwhite:#e8edf5;
+      --muted:#8da3c0;
+      --dim:#5a7294;
+      --border:rgba(78,205,196,0.18);
+    }
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--navy-dark);
+      color:var(--white);
+      font-family:'Source Sans 3',sans-serif;
+      font-size:16px;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* ── NAV ── */
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 48px;
+      height:64px;
+      background:rgba(19,30,56,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:100;
+    }
+    .logo{
+      font-family:'Merriweather',serif;
+      font-size:20px;
+      font-weight:900;
+      color:var(--white);
+      text-decoration:none;
+      letter-spacing:-0.01em;
+    }
+    .logo span{color:var(--teal)}
+    nav a.nav-btn{
+      background:var(--teal);
+      color:var(--navy-dark);
+      font-family:'Source Sans 3',sans-serif;
+      font-weight:600;
+      font-size:14px;
+      padding:9px 22px;
+      border-radius:6px;
+      text-decoration:none;
+      transition:background .2s;
+    }
+    nav a.nav-btn:hover{background:#6eddd6}
+
+    /* ── HERO ── */
+    .hero{
+      position:relative;
+      background:var(--navy);
+      padding:90px 48px 80px;
+      overflow:hidden;
+      min-height:420px;
+      display:flex;
+      align-items:center;
+    }
+    /* big watermark IAS */
+    .hero-watermark{
+      position:absolute;
+      right:-20px;top:-30px;
+      font-family:'Merriweather',serif;
+      font-size:220px;
+      font-weight:900;
+      color:rgba(255,255,255,0.045);
+      line-height:1;
+      pointer-events:none;
+      user-select:none;
+      letter-spacing:-0.04em;
+    }
+    /* subtle dot texture */
+    .hero::before{
+      content:'';
+      position:absolute;inset:0;
+      background-image:radial-gradient(rgba(78,205,196,0.07) 1px,transparent 1px);
+      background-size:32px 32px;
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      max-width:1000px;
+      margin:0 auto;
+      width:100%;
+    }
+    .hero-eyebrow{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:var(--teal);
+      font-weight:600;
+      margin-bottom:18px;
+    }
+    .hero h1{
+      font-family:'Merriweather',serif;
+      font-size:clamp(38px,5vw,60px);
+      font-weight:900;
+      line-height:1.1;
+      color:var(--white);
+      margin-bottom:22px;
+    }
+    .hero h1 em{color:var(--teal);font-style:normal}
+    .hero-sub{
+      font-size:15px;
+      color:var(--muted);
+      line-height:1.7;
+      max-width:580px;
+      margin-bottom:12px;
+    }
+    .hero-email-line{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:36px;
+    }
+    .hero-email-line a{color:var(--teal);text-decoration:none;font-weight:600}
+    .hero-email-line a:hover{text-decoration:underline}
+
+    /* condition chips */
+    .chips-label{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      color:var(--dim);
+      margin-bottom:14px;
+      font-weight:600;
+    }
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      background:rgba(78,205,196,0.12);
+      border:1px solid rgba(78,205,196,0.28);
+      color:var(--teal);
+      font-size:13px;
+      font-weight:500;
+      padding:6px 16px;
+      border-radius:20px;
+      letter-spacing:.02em;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider{
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--border),transparent);
+      margin:0;
+    }
+
+    /* ── SECTION BASE ── */
+    section{padding:72px 48px}
+    .section-inner{max-width:1000px;margin:0 auto}
+    .eyebrow{
+      font-size:11px;text-transform:uppercase;letter-spacing:.14em;
+      color:var(--teal);font-weight:600;margin-bottom:12px;
+    }
+    h2{
+      font-family:'Merriweather',serif;
+      font-size:clamp(26px,3vw,38px);
+      font-weight:900;line-height:1.15;
+      margin-bottom:16px;
+    }
+    h2 em{color:var(--teal);font-style:normal}
+    .lead{font-size:15px;color:var(--muted);line-height:1.7;max-width:640px;margin-bottom:40px}
+
+    /* ── PRICING ── */
+    #pricing{background:var(--navy)}
+    .pricing-card{
+      background:var(--navy-mid);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:48px;
+      position:relative;
+      overflow:hidden;
+      max-width:680px;
+    }
+    .pricing-card::before{
+      content:'';
+      position:absolute;top:-1px;left:40px;right:40px;height:2px;
+      background:linear-gradient(90deg,transparent,var(--teal),transparent);
+    }
+    .price-badge{
+      display:inline-flex;
+      align-items:baseline;
+      gap:4px;
+      margin-bottom:8px;
+    }
+    .price-num{
+      font-family:'Merriweather',serif;
+      font-size:64px;font-weight:900;
+      color:var(--teal);line-height:1;
+    }
+    .price-unit{font-size:18px;color:var(--muted);font-weight:300;align-self:flex-end;margin-bottom:8px}
+    .price-tag{
+      font-size:13px;color:var(--dim);
+      margin-bottom:32px;text-transform:uppercase;letter-spacing:.09em;
+    }
+    .price-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+    .price-list li{
+      display:flex;align-items:flex-start;gap:14px;
+      font-size:15px;color:var(--offwhite);line-height:1.5;
+    }
+    .tick{
+      flex-shrink:0;margin-top:2px;
+      width:22px;height:22px;border-radius:50%;
+      background:rgba(78,205,196,0.15);
+      border:1px solid rgba(78,205,196,0.35);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .tick svg{width:11px;height:11px}
+    .price-list li strong{color:var(--white)}
+    .price-list li span{color:var(--muted);font-size:14px}
+
+    /* ── SPECIALISATION GRID ── */
+    #spec{background:var(--navy-dark)}
+    .spec-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:40px;
+    }
+    .spec-card{
+      background:var(--navy);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:26px 22px;
+      transition:border-color .25s,transform .25s;
+    }
+    .spec-card:hover{border-color:rgba(78,205,196,0.45);transform:translateY(-3px)}
+    .spec-card h4{
+      font-family:'Merriweather',serif;
+      font-size:15px;font-weight:700;
+      color:var(--white);margin-bottom:8px;line-height:1.3;
+    }
+    .spec-card p{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+    /* ── ADVANTAGES ── */
+    #advantages{background:var(--navy)}
+    .adv-list{display:flex;flex-direction:column;gap:24px;margin-top:40px}
+    .adv-item{
+      display:flex;gap:20px;align-items:flex-start;
+      background:var(--navy-mid);
+      border:1px solid var(--border);
+      border-radius:12px;padding:24px;
+    }
+    .adv-icon{
+      flex-shrink:0;width:44px;height:44px;
+      background:rgba(78,205,196,0.1);
+      border:1px solid rgba(78,205,196,0.25);
+      border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .adv-icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .adv-item h4{font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px}
+    .adv-item p{font-size:14px;color:var(--muted);line-height:1.65}
+
+    /* ── CTA ── */
+    #cta{
+      background:var(--navy-mid);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      text-align:center;
+      padding:80px 48px;
+    }
+    #cta h2{margin-bottom:14px}
+    #cta p{font-size:16px;color:var(--muted);margin-bottom:32px;line-height:1.7}
+    .cta-email-btn{
+      display:inline-block;
+      background:var(--teal);
+      color:var(--navy-dark);
+      font-family:'Source Sans 3',sans-serif;
+      font-size:16px;font-weight:700;
+      padding:16px 38px;
+      border-radius:9px;
+      text-decoration:none;
+      transition:background .2s,transform .15s;
+      margin-bottom:18px;
+    }
+    .cta-email-btn:hover{background:#6eddd6;transform:translateY(-2px)}
+    .cta-fine{font-size:13px;color:var(--dim)}
+    .cta-fine a{color:var(--teal);text-decoration:none}
+
+    /* ── FOOTER ── */
+    footer{
+      background:#0e1828;
+      padding:30px 48px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;gap:16px;
+      border-top:1px solid var(--border);
+    }
+    footer .logo{font-size:17px}
+    footer p{font-size:12px;color:var(--dim)}
+    footer a{color:var(--teal);text-decoration:none;font-size:12px}
+
+    /* ── FADE IN ── */
+    .fade{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+    .fade.show{opacity:1;transform:none}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:780px){
+      nav{padding:0 20px}
+      section{padding:56px 20px}
+      .hero{padding:80px 20px 60px}
+      .spec-grid{grid-template-columns:1fr}
+      .pricing-card{padding:28px 20px}
+      footer{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Integration<span>Aid</span></a>
+  <a href="mailto:integration.aid.au@gmail.com" class="nav-btn">Email Us →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-watermark">IAS</div>
+  <div class="hero-inner fade">
+    <div class="hero-eyebrow">Integration Tutoring Support AU</div>
+    <h1>Neurodivergent children<br>deserve to <em>thrive</em></h1>
+    <p class="hero-sub">Collaborating with schools, therapists and hospitals to best assist our children. Precision tutoring built entirely around the neurodivergent mind — Prep to Year 10, across Victoria.</p>
+    <p class="hero-email-line">Email us directly at <a href="mailto:integration.aid.au@gmail.com">integration.aid.au@gmail.com</a></p>
+    <div class="chips-label">We support children with:</div>
+    <div class="chips">
+      <span class="chip">ADHD</span>
+      <span class="chip">Autism</span>
+      <span class="chip">Dyslexia</span>
+      <span class="chip">Anxiety</span>
+      <span class="chip">Developmental Delays</span>
+      <span class="chip">Dyspraxia</span>
+      <span class="chip">Sensory Processing</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="fade">
+      <div class="eyebrow">Simple, transparent pricing</div>
+      <h2>Premium Support.<br><em>Accessible Cost.</em></h2>
+      <p class="lead">We believe high-quality, specialised support should be predictable for families — no hidden fees, no complicated tiers.</p>
+    </div>
+    <div class="pricing-card fade">
+      <div class="price-badge">
+        <span class="price-num">$50</span>
+        <span class="price-unit">/ week</span>
+      </div>
+      <div class="price-tag">All-Inclusive Enrolment · 1-Hour Session</div>
+      <ul class="price-list">
+        <li>
+          <div class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#4ecdc4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div><strong>Tailored Weekly Lesson</strong><br><span>One-on-one sessions aligned to the Victorian Curriculum (Prep – Year 10)</span></div>
+        </li>
+        <li>
+          <div class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#4ecdc4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div><strong>Customised Resources</strong><br><span>Bespoke homework, engaging learning games, and sensory-friendly materials</span></div>
+        </li>
+        <li>
+          <div class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#4ecdc4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div><strong>Aptitude-Based Modification</strong><br><span>Pace and complexity adjusted in real-time to your child's energy and focus</span></div>
+        </li>
+        <li>
+          <div class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#4ecdc4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div><strong>Ongoing Gap Analysis</strong><br><span>Continuous assessment to identify and fill missing pieces in school learning</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SPECIALISATION -->
+<section id="spec">
+  <div class="section-inner">
+    <div class="fade">
+      <div class="eyebrow">Our specialisation</div>
+      <h2>The <em>Neuro-Inclusive</em> Difference</h2>
+      <p class="lead">We don't just "accommodate" neurodiversity — we build our entire curriculum around it. Our tutors are trained in neuro-affirming practices, reducing cognitive load and building confidence alongside academic skills.</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card fade">
+        <h4>ADHD & Executive Function</h4>
+        <p>Structured sessions designed to work with, not against, your child's attention and organisational profile.</p>
+      </div>
+      <div class="spec-card fade">
+        <h4>Autism (ASD) & Social-Communication</h4>
+        <p>Neuro-affirming approaches that respect communication differences and build on individual strengths.</p>
+      </div>
+      <div class="spec-card fade">
+        <h4>Dyslexia, Dysgraphia & Dyscalculia</h4>
+        <p>Multi-sensory literacy and numeracy strategies tailored to the way your child processes information.</p>
+      </div>
+      <div class="spec-card fade">
+        <h4>Anxiety & School Avoidance</h4>
+        <p>Low-pressure, predictable environments that help children reconnect with learning at their own pace.</p>
+      </div>
+      <div class="spec-card fade">
+        <h4>Sensory Processing Needs</h4>
+        <p>Sensory-friendly materials and environments that minimise overwhelm and maximise engagement.</p>
+      </div>
+      <div class="spec-card fade">
+        <h4>Undiagnosed Learning Differences</h4>
+        <p>No formal diagnosis needed. If your child is struggling, we're here to help — full stop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="section-inner">
+    <div class="fade">
+      <div class="eyebrow">The Integration Advantage</div>
+      <h2>Why families<br>choose <em>IntegrationAid</em></h2>
+    </div>
+    <div class="adv-list">
+      <div class="adv-item fade">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div>
+          <h4>Elite Tutor Standards</h4>
+          <p>Our team consists of high-achieving educators sourced from top-tier Victorian schools and universities. Each tutor undergoes specific internal training to translate complex academic concepts into neuro-accessible formats.</p>
+        </div>
+      </div>
+      <div class="adv-item fade">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <h4>Homeschool & Alternative Pathways</h4>
+          <p>For families navigating homeschooling, we provide specialised testing and curriculum mapping to ensure your child meets all state requirements while learning at their own natural pace.</p>
+        </div>
+      </div>
+      <div class="adv-item fade">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Hospital & School Collaboration</h4>
+          <p>While we operate independently, we are experts at reviewing therapist reports and school ILPs (Individual Learning Plans) to ensure our tutoring reinforces the support your child is already receiving.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="fade">
+      <div class="eyebrow">Get started</div>
+      <h2>Ready to help your<br>child <em>thrive?</em></h2>
+      <p>Reach out directly — no forms, no waiting rooms. Just a friendly conversation about how we can support your child. Serving students across Victoria from Prep to Year 10.</p>
+      <a href="mailto:integration.aid.au@gmail.com?subject=Enquiry%20–%20IntegrationAid%20Tutoring&body=Hi%20IntegrationAid%20team%2C%0A%0AI%20would%20like%20to%20enquire%20about%20tutoring%20support%20for%20my%20child.%0A%0AChild%27s%20name%3A%0AYear%20level%3A%0AAreas%20of%20support%20needed%3A%0A%0AThank%20you!" class="cta-email-btn">
+        Email Us to Get Started →
+      </a>
+      <br/>
+      <div class="cta-fine">Or write to us directly at <a href="mailto:integration.aid.au@gmail.com">integration.aid.au@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Integration<span>Aid</span></a>
+  <p>© 2025 Integration Tutoring Support AU · Serving Victoria, Prep–Year 10</p>
+  <a href="mailto:integration.aid.au@gmail.com">integration.aid.au@gmail.com</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show') });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
